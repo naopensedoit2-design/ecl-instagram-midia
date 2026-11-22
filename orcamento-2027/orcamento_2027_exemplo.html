@@ -1,0 +1,131 @@
+<!doctype html><html><head><meta charset='utf-8'><style>@font-face{font-family:'Fraunces';src:url('fonts/Fraunces-VF.ttf');font-weight:100 900;font-style:normal;}
+@font-face{font-family:'Fraunces';src:url('fonts/Fraunces-Italic-VF.ttf');font-weight:100 900;font-style:italic;}
+@font-face{font-family:'Inter';src:url('fonts/Inter-VF.ttf');font-weight:100 900;font-style:normal;}
+@font-face{font-family:'IBM Plex Mono';src:url('fonts/IBMPlexMono-Regular.ttf');font-weight:400;font-style:normal;}
+@font-face{font-family:'IBM Plex Mono';src:url('fonts/IBMPlexMono-Medium.ttf');font-weight:500;font-style:normal;}
+:root,[data-theme="verde"]{--fundo:#12241B;--superficie:#1A3226;--tinta:#F0EFEA;--apoio:#AEBDB1;--acento:#D39A5C;--fio:#35523F;--botao-fundo:#F0EFEA;--botao-texto:#12241B;--verde:#12241B;--verde-2:#1A3226;--fio-verde:#35523F;--perola:#F0EFEA;--perola-2:#E3E3DB;--apoio-verde:#AEBDB1;--apoio-perola:#4C5E53;--madeira:#D39A5C;--madeira-tinta:#8A5424;--irisado-1:#F4F3EE;--irisado-2:#E6EDF0;--irisado-3:#F3E7EC;--irisado-4:#EDF1E3;--veu-verde:rgba(18, 36, 27, 0.72);}
+[data-theme="perola"]{--fundo:#F0EFEA;--superficie:#E3E3DB;--tinta:#12241B;--apoio:#4C5E53;--acento:#8A5424;--fio:#E3E3DB;--botao-fundo:#12241B;--botao-texto:#F0EFEA;}
+:root{--space-1:6px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:28px;--space-7:44px;--space-8:64px;--space-9:88px;--space-10:120px;--post-margem:72px;--post-base:80px;--raio-0:0px;--raio-1:2px;--raio-circulo:50%;--sombra-aviso:0 14px 40px rgba(0, 0, 0, 0.35);--font-display:"Fraunces", "Cooper Std", Georgia, serif;--font-texto:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;--font-ficha:"IBM Plex Mono", ui-monospace, Menlo, monospace;}
+html,body{margin:0;padding:0;background:transparent;} .ecl-peca{position:absolute;top:0;left:0}
+/* Eu Casei de Lafer · peças da marca 2027: post 1080 × 1350, story 1080 × 1920, folha A4.
+   Usa só as variáveis de tokens.css. Na prévia, cada peça é desenhada no tamanho real e reduzida dentro de .ecl-mini. */
+
+.ecl-palco { display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start; padding: 4px; font-family: var(--font-texto); color: var(--tinta); }
+.ecl-mini { position: relative; flex: none; overflow: hidden; }
+.ecl-mini > .ecl-peca { position: absolute; top: 0; left: 0; transform-origin: 0 0; }
+.ecl-mini, .ecl-palco > div > .ecl-peca { box-shadow: 0 0 0 1px var(--fio); }
+.ecl-legenda { margin: 8px 0 0; font: 400 11px/1.3 var(--font-ficha); letter-spacing: .06em; text-transform: uppercase; color: var(--apoio); }
+
+/* Peça */
+.ecl-peca { position: relative; overflow: hidden; box-sizing: border-box; background: var(--fundo); color: var(--tinta); font-family: var(--font-texto); -webkit-font-smoothing: antialiased; }
+.ecl-peca *, .ecl-peca *::before, .ecl-peca *::after { box-sizing: border-box; }
+.ecl-post { width: 1080px; height: 1350px; }
+.ecl-story { width: 1080px; height: 1920px; }
+.ecl-a4 { width: 794px; height: 1123px; }
+
+/* Vozes */
+.ecl-display { margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT" 70; font-weight: 300; letter-spacing: -.035em; }
+.ecl-display em { font-style: italic; }
+.ecl-linha { display: block; }
+.ecl-mono { margin: 0; font-family: var(--font-ficha); font-weight: 400; letter-spacing: .06em; text-transform: uppercase; }
+.ecl-credito { margin: 0; font-family: var(--font-ficha); font-weight: 400; letter-spacing: .02em; }
+.ecl-assin { margin: 0; font-family: var(--font-display); font-variation-settings: "SOFT" 70; font-style: italic; font-weight: 400; letter-spacing: -.01em; }
+.ecl-texto { margin: 0; font-family: var(--font-texto); }
+
+/* Foto e véus */
+.ecl-foto { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.ecl-veu-topo { position: absolute; top: 0; left: 0; right: 0; height: 32%; z-index: 1; background: linear-gradient(to bottom, var(--veu-verde), rgba(18, 36, 27, 0)); }
+.ecl-veu-base { position: absolute; left: 0; right: 0; bottom: 0; height: 54%; z-index: 1; background: linear-gradient(to top, var(--verde) 14%, rgba(18, 36, 27, 0)); }
+
+/* Áreas */
+.ecl-topo { position: absolute; z-index: 2; top: 72px; left: var(--post-margem); right: var(--post-margem); display: flex; justify-content: space-between; align-items: baseline; gap: 24px; }
+.ecl-base { position: absolute; z-index: 2; left: var(--post-margem); right: var(--post-margem); bottom: var(--post-base); display: flex; flex-direction: column; gap: 22px; }
+
+/* Lista com fios (ficha e incluso) */
+.ecl-ficha { margin: 0; padding: 0; border-top: 1px solid var(--fio); }
+.ecl-ficha > div { display: flex; gap: 24px; padding: 12px 0; border-bottom: 1px solid var(--fio); font-family: var(--font-ficha); }
+.ecl-ficha dt { flex: none; color: var(--apoio); text-transform: uppercase; letter-spacing: .06em; }
+.ecl-ficha dd { margin: 0; }
+
+/* Passos */
+.ecl-passos { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.ecl-passos li { display: flex; align-items: flex-start; }
+.ecl-num { flex: none; display: flex; align-items: center; justify-content: center; border-radius: var(--raio-circulo); border: 2px solid var(--tinta); font-family: var(--font-ficha); }
+
+/* Pílula pérola: a única peça clara da tela verde */
+.ecl-perola { display: flex; align-items: center; justify-content: center; gap: 14px; border-radius: var(--raio-1); color: var(--verde); font-family: var(--font-texto); font-weight: 600; text-align: center;
+  background: linear-gradient(100deg, var(--irisado-1) 0%, var(--irisado-2) 28%, var(--irisado-3) 52%, var(--irisado-4) 76%, var(--irisado-1) 100%); background-size: 240% 100%; }
+.ecl-liso { display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: var(--raio-1); background: var(--botao-fundo); color: var(--botao-texto); font-family: var(--font-texto); font-weight: 600; text-align: center; }
+.ecl-seta { font-family: var(--font-display); font-variation-settings: "SOFT" 70; font-weight: 400; line-height: 1; }
+.ecl-animado { animation: ecl-brilho 9s ease-in-out infinite alternate; }
+@keyframes ecl-brilho { from { background-position: 0% 0; } to { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .ecl-animado { animation: none; } }
+
+/* Guias de zona segura (só na prévia) */
+.ecl-guia { position: absolute; left: 0; right: 0; z-index: 3; border-top: 3px dashed var(--acento); }
+.ecl-guia span { position: absolute; right: 24px; top: 8px; font: 400 26px/1 var(--font-ficha); letter-spacing: .06em; text-transform: uppercase; color: var(--acento); }
+
+@page{size:A4;margin:0}
+body{margin:0;background:#fff}
+.pg{position:relative;width:210mm;height:297mm;overflow:hidden;page-break-after:always;background:var(--fundo);color:var(--tinta);font-family:var(--font-texto,Inter),Inter,sans-serif}
+.pg:last-child{page-break-after:auto}
+.in{position:absolute;left:19mm;right:19mm;top:17mm;bottom:22mm}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:8.5pt;letter-spacing:.06em;text-transform:uppercase}
+.hd{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px;border-bottom:.5pt solid var(--tinta)}
+.ft{position:absolute;left:19mm;right:19mm;bottom:11mm;display:flex;justify-content:space-between;color:var(--apoio)}
+.t1{font-family:Fraunces,serif;font-weight:320;font-variation-settings:"SOFT" 70;font-size:34pt;line-height:1.02;margin:6px 0 0;font-style:italic}
+.tx{font-size:11pt;line-height:1.45}
+dl.fi{margin:18px 0 0;padding:0}
+dl.fi div{display:flex;padding:7px 0;border-bottom:.5pt solid var(--fio);font-size:10.5pt}
+dl.fi dt{width:42mm;font-family:'IBM Plex Mono',monospace;font-size:8.5pt;letter-spacing:.06em;text-transform:uppercase;color:var(--apoio);padding-top:2px}
+dl.fi dd{margin:0}
+ul.li{list-style:none;margin:8px 0 0;padding:0}
+ul.li li{display:flex;gap:10px;padding:6px 0;border-bottom:.5pt solid var(--fio);font-size:10.5pt;line-height:1.4}
+.fotos{display:flex;gap:5mm;margin-top:9mm}
+.fotos img{width:calc(50% - 2.5mm);height:84mm;object-fit:cover;display:block}
+.inv div{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;border-bottom:.5pt solid var(--fio);font-size:10.5pt}
+.val{font-family:'IBM Plex Mono',monospace;font-variant-numeric:tabular-nums;font-size:10.5pt}
+.tot{font-family:Fraunces,serif;font-weight:340;font-size:22pt}
+.passo{display:flex;gap:12px;padding:7px 0;border-bottom:.5pt solid var(--fio);font-size:10.5pt;line-height:1.4}
+.passo b{font-weight:500}
+</style></head><body><section class="pg" data-theme="verde" style="background:#12241B">
+  <img src="capa.jpg" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover">
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,36,27,.72) 0%,rgba(18,36,27,0) 26%,rgba(18,36,27,0) 52%,rgba(18,36,27,.88) 82%,rgba(18,36,27,.96) 100%)"></div>
+  <div class="in" style="color:#F0EFEA">
+    <div style="display:flex;justify-content:space-between;align-items:baseline">
+      <p class="ecl-assin" style="font-size:22px;margin:0;color:#F0EFEA">Eu Casei de Lafer</p>
+      <p class="mono" style="margin:0;color:#F0EFEA">Orçamento · ECL-2027-03</p></div>
+    <div style="position:absolute;left:0;right:0;bottom:4mm">
+      <p class="mono" style="margin:0;color:#AEBDB1">MP Lafer 1980 · Serra Gaúcha</p>
+      <h1 class="t1" style="font-size:46pt;font-style:normal;color:#F0EFEA;margin-top:10px">Ana &amp; Bruno</h1>
+      <p style="font-family:Fraunces,serif;font-style:italic;font-weight:320;font-size:19pt;margin:6px 0 0;color:#F0EFEA">A chegada da noiva, sábado, 13 de março de 2027</p>
+      <div style="display:flex;justify-content:space-between;margin-top:12mm;color:#AEBDB1">
+        <span class="mono">Emitido em 22 de novembro de 2026 · válido por 15 dias</span>
+        <span class="mono" style="color:#D39A5C">Exemplo · dados fictícios</span></div>
+    </div></div></section><section class="pg" data-theme="perola"><div class="in"><div class="hd"><p class="ecl-assin" style="font-size:20px;margin:0">Eu Casei de Lafer</p>
+    <p class="mono" style="margin:0">Orçamento · ECL-2027-03</p></div>
+  <div style="display:flex;justify-content:space-between;margin-top:10mm"><p class="mono" style="margin:0;color:var(--acento)">Carro da noiva</p><span class="mono" style="color:var(--acento)">Exemplo · dados fictícios</span></div>
+  <h1 class="t1">A chegada</h1>
+  <p class="tx" style="color:var(--apoio);margin:8px 0 0;max-width:150mm">A noiva chega à cerimônia no MP Lafer 1980 conversível, branco perolado, com tempo para as fotos junto ao carro.</p>
+  <dl class="fi"><div><dt>Data</dt><dd>Sábado, 13 de março de 2027</dd></div><div><dt>Local</dt><dd>Gramado (RS) · local de exemplo</dd></div>
+  <div><dt>Horário</dt><dd>16h30, chegada prevista</dd></div><div><dt>Tempo no local</dt><dd>Até 3 horas</dd></div></dl>
+  <p class="mono" style="margin:9mm 0 0">Está incluso</p>
+  <ul class="li"><li><span class="val" style="color:var(--acento)">+</span>Deslocamento do carro até o local, ida e volta</li><li><span class="val" style="color:var(--acento)">+</span>Veículo preparado e higienizado</li><li><span class="val" style="color:var(--acento)">+</span>Tempo para as fotos junto ao carro</li><li><span class="val" style="color:var(--acento)">+</span>Acompanhamento do responsável pelo veículo</li><li><span class="val" style="color:var(--acento)">+</span>Traje de motorista sob solicitação, sem custo</li></ul>
+  <div class="fotos"><img src="f1.jpg"><img src="f2.jpg"></div>
+  <p class="mono" style="margin:6px 0 0;color:var(--apoio)">Imagens de ensaios anteriores com o carro</p>
+  </div><div class="ft"><span class="mono">eucaseidelafer.com · @eucaseidelafer</span><span class="mono">2 / 3</span></div></section><section class="pg" data-theme="perola"><div class="in"><div class="hd"><p class="ecl-assin" style="font-size:20px;margin:0">Eu Casei de Lafer</p>
+    <p class="mono" style="margin:0">Orçamento · ECL-2027-03</p></div>
+  <div style="display:flex;justify-content:space-between;margin-top:10mm"><p class="mono" style="margin:0;color:var(--acento)">Investimento</p><span class="mono" style="color:var(--acento)">Exemplo · dados fictícios</span></div>
+  <div class="inv" style="margin-top:4mm">
+    <div><span>Carro da noiva · a chegada</span><span class="val">R$ 2.400,00</span></div>
+    <div><span>Subtotal</span><span class="val">R$ 2.400,00</span></div>
+    <div><span>Desconto</span><span class="val">—</span></div>
+    <div style="border-bottom:.5pt solid var(--tinta)"><span class="mono">Total</span><span class="tot">R$ 2.400,00</span></div></div>
+  <p class="tx" style="color:var(--apoio);margin:5mm 0 0;font-size:10pt">Sinal de 40% por Pix para reservar a data e saldo de 60% até 1 dia antes. Proposta válida por 15 dias a partir da emissão. Horários ajustáveis conforme o roteiro do evento.</p>
+  <p class="mono" style="margin:11mm 0 0;color:var(--acento)">Como reservar</p>
+  <div style="margin-top:3mm"><div class="passo"><span class="val" style="color:var(--acento);width:8mm">01</span><span><b>Aprovação.</b> Você confirma a proposta pelo WhatsApp.</span></div><div class="passo"><span class="val" style="color:var(--acento);width:8mm">02</span><span><b>Termo.</b> Envia nome completo, CPF e endereço de quem assina, para o Termo Simplificado.</span></div><div class="passo"><span class="val" style="color:var(--acento);width:8mm">03</span><span><b>Sinal.</b> O sinal de 40% por Pix reserva a data. Temos um só carro: cada data fica com um só casal.</span></div><div class="passo"><span class="val" style="color:var(--acento);width:8mm">04</span><span><b>Saldo.</b> Os 60% restantes vencem 1 dia antes do evento.</span></div></div>
+  <div style="margin-top:14mm;background:#12241B;color:#F0EFEA;padding:10mm 9mm">
+    <p style="font-family:Fraunces,serif;font-weight:320;font-size:26pt;line-height:1.05;margin:0">Um carro.<br><i>Uma data.</i></p>
+    <p class="tx" style="margin:5mm 0 0;color:#AEBDB1;font-size:10pt">Respondemos pelo WhatsApp e ajustamos a proposta ao roteiro do casamento.</p>
+    <p class="mono" style="margin:5mm 0 0;color:#F0EFEA">eucaseidelafer.com · @eucaseidelafer</p></div>
+  </div><div class="ft"><span class="mono">eucaseidelafer.com · @eucaseidelafer</span><span class="mono">3 / 3</span></div></section></body></html>
